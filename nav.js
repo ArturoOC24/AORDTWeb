@@ -33,6 +33,7 @@
       transition: color 0.3s;
     }
     .nav-links a:hover { color: var(--white); }
+    .nav-links a[aria-current="page"] { color: var(--white); }
     .hamburger {
       display: none;
       flex-direction: column;
@@ -154,7 +155,7 @@
       margin: 4px 0;
     }
     /* ─── Responsive ─── */
-    @media (max-width: 768px) {
+    @media (max-width: 1080px) {
       .nav-links { display: none; }
       .nav-links a { display: block; padding: 10px 0; }
       .nav-links.open {
@@ -227,6 +228,7 @@
             </a>
             <ul class="nav-links" id="navLinks">
               <li><a href="${homeHref}#servicios">${L.services}</a></li>
+              <li><a href="${prefix}/b2b"${active === 'b2b' ? ' aria-current="page"' : ''}>B2B</a></li>
               <li><a href="${homeHref}#dyno">${L.dyno}</a></li>
               <li><a href="${homeHref}#marcas">${L.brands}</a></li>
               <li><a href="${homeHref}#faq">${L.faq}</a></li>
