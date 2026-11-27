@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
   <title>Servicio de archivos B2B: unlock GPEC2, deletes, Stage 1 | AOR Dyno Tuning</title>
-  <meta name="description" content="Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, deletes diésel y gasolina, Stage 1, corrección de checksum. Envías el binario y recibes el archivo modificado.">
+  <meta name="description" content="Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, Stage 1, deletes diésel y gasolina, correcciones y checksum. Envías el binario y recibes el archivo modificado.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://aordynotuning.com/b2b">
   <link rel="alternate" hreflang="es" href="https://aordynotuning.com/b2b">
@@ -15,13 +15,13 @@
   <link rel="alternate" hreflang="x-default" href="https://aordynotuning.com/b2b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Servicio de archivos B2B: unlock GPEC2, deletes, Stage 1 | AOR Dyno Tuning">
-  <meta property="og:description" content="Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, deletes diésel y gasolina, Stage 1, corrección de checksum. Envías el binario y recibes el archivo modificado.">
+  <meta property="og:description" content="Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, Stage 1, deletes diésel y gasolina, correcciones y checksum. Envías el binario y recibes el archivo modificado.">
   <meta property="og:url" content="https://aordynotuning.com/b2b">
   <meta property="og:site_name" content="AOR Dyno Tuning">
   <meta property="og:locale" content="es_MX">
   <meta property="og:image" content="https://aordynotuning.com/logo_mascota.png">
   <script type="application/ld+json">
-  {"@context": "https://schema.org", "@type": "Service", "name": "Servicio de archivos B2B", "description": "Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, deletes diésel y gasolina, Stage 1, corrección de checksum. Envías el binario y recibes el archivo modificado.", "url": "https://aordynotuning.com/b2b", "inLanguage": "es", "audience": {"@type": "BusinessAudience"}, "provider": {"@type": "AutoRepair", "name": "AOR Dyno Tuning", "url": "https://aordynotuning.com/", "telephone": "+526643178029"}}
+  {"@context": "https://schema.org", "@type": "Service", "name": "Servicio de archivos B2B", "description": "Servicio de archivos para talleres y tuners: unlock GPEC2 y GPEC2A, Stage 1, deletes diésel y gasolina, correcciones y checksum. Envías el binario y recibes el archivo modificado.", "url": "https://aordynotuning.com/b2b", "inLanguage": "es", "audience": {"@type": "BusinessAudience"}, "provider": {"@type": "AutoRepair", "name": "AOR Dyno Tuning", "url": "https://aordynotuning.com/", "telephone": "+526643178029"}}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,8 @@
     section.alt { background: var(--dark-card); }
     .inner { max-width: 1200px; margin: 0 auto; }
     h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 28px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .availability { margin: -8px 0 28px; }
+    .grid { align-items: start; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
     .card { background: var(--dark-surface); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; padding: 28px 24px; }
     .card h3 { font-size: 1.05rem; margin-bottom: 16px; }
     .card ul { list-style: none; }
@@ -98,39 +99,76 @@
     <section>
       <div class="inner">
         <h2>Qué hacemos por archivo</h2>
+        <p class="notice availability">No todos los servicios están disponibles para todos los vehículos ni computadoras. Mándanos tu archivo y te confirmamos qué se puede hacer.</p>
         <div class="grid">
         <div class="card">
           <h3>Unlocks</h3>
           <ul>
-            <li><b>GPEC2</b><span>Unlock para poder reprogramar la computadora.</span></li>
-            <li><b>GPEC2A</b><span>Unlock para poder reprogramar la computadora.</span></li>
+            <li><b>GPEC2</b><span>Abre la computadora para poder reprogramarla.</span></li>
+            <li><b>GPEC2A</b><span>Abre la computadora para poder reprogramarla.</span></li>
             <li><b>Otros módulos</b><span>¿E41, GM E90/T93 u otro? Pregunta si se puede trabajar por archivo.</span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>Deletes diésel</h3>
+          <h3>Rendimiento</h3>
           <ul>
-            <li><b>DPF OFF</b><span>Filtro de partículas diésel</span></li>
-            <li><b>EGR OFF</b><span>Válvula de recirculación de gases</span></li>
-            <li><b>SCR OFF</b><span>Sistema de reducción catalítica</span></li>
+            <li><b>Stage 1 y etapas</b><span>Más potencia y torque; Stage 1 no requiere cambios mecánicos.</span></li>
+            <li><b>Torque unlock VAG</b><span>Libera el límite de torque para aprovechar Stage 1 en grupo VW.</span></li>
+            <li><b>Torque monitoring OFF</b><span>Quita la supervisión de torque y sus códigos.</span></li>
+            <li><b>Sensor MAP</b><span>Ajuste para un sensor MAP de mayor rango y leer más boost.</span></li>
+            <li><b>MAF OFF</b><span>Para trabajar sin sensor de flujo de aire.</span></li>
+            <li><b>Bomba de alta</b><span>Ajuste de calibración para la bomba de gasolina o diésel de alta presión.</span></li>
+            <li><b>Velocidad máxima</b><span>Elimina el limitador de velocidad de fábrica.</span></li>
+            <li><b>RPM en neutral</b><span>Quita el tope de revoluciones con el vehículo detenido.</span></li>
+            <li><b>Pops &amp; Bangs</b><span>Detonaciones de escape al soltar el acelerador.</span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>Deletes gasolina</h3>
+          <h3>Diésel</h3>
           <ul>
-            <li><b>CAT Delete</b><span>Eliminación de catalizador</span></li>
-            <li><b>O2 Delete</b><span>Eliminación de sensores de oxígeno</span></li>
-            <li><b>EGR OFF</b><span>Válvula de recirculación de gases</span></li>
-            <li><b>Emisiones</b><span>Corrección de códigos de emisiones</span></li>
+            <li><b>DPF OFF</b><span>Para operar sin filtro de partículas.</span></li>
+            <li><b>EGR OFF</b><span>Válvula de recirculación cerrada de forma permanente.</span></li>
+            <li><b>SCR / AdBlue OFF</b><span>Anula el sistema catalítico de urea.</span></li>
+            <li><b>Consumo de AdBlue</b><span>Reduce la dosificación para gastar menos fluido.</span></li>
+            <li><b>NOx OFF</b><span>Anula el sensor de óxidos de nitrógeno y sus fallas.</span></li>
+            <li><b>TVA OFF</b><span>Anula el control de la mariposa de admisión y sus códigos.</span></li>
+            <li><b>Swirl / VSA OFF</b><span>Anula las mariposas variables del múltiple de admisión.</span></li>
           </ul>
         </div>
         <div class="card">
-          <h3>Calibración y archivo</h3>
+          <h3>Gasolina y escape</h3>
           <ul>
-            <li><b>Stage 1</b><span>Calibración para vehículos stock o con cambios ligeros.</span></li>
+            <li><b>CAT OFF</b><span>Ajuste de sensores para trabajar sin catalizador.</span></li>
+            <li><b>O2 / Lambda OFF</b><span>Desactiva la lectura de sensores de oxígeno.</span></li>
+            <li><b>GPF / OPF OFF</b><span>Para operar sin filtro de partículas de gasolina.</span></li>
+            <li><b>EGR OFF</b><span>Válvula de recirculación cerrada de forma permanente.</span></li>
+            <li><b>SAI OFF</b><span>Anula la inyección de aire secundario.</span></li>
+            <li><b>EVAP OFF</b><span>Anula el control de vapores de combustible.</span></li>
+            <li><b>Válvulas abiertas</b><span>Las válvulas de escape quedan abiertas todo el tiempo.</span></li>
+            <li><b>Válvulas anuladas</b><span>Quita su control sin dejar códigos al retirarlas.</span></li>
+            <li><b>Arranque silencioso</b><span>Quita la estrategia ruidosa de calentamiento del catalizador.</span></li>
+            <li><b>Códigos de emisiones</b><span>Corrección de códigos relacionados con emisiones.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Confort y correcciones</h3>
+          <ul>
+            <li><b>Start/Stop OFF</b><span>El motor deja de apagarse solo.</span></li>
+            <li><b>Start/Stop invertido</b><span>Inicia apagado y se activa solo si tú quieres.</span></li>
+            <li><b>Creep mode OFF</b><span>El automático ya no avanza solo al soltar el freno.</span></li>
+            <li><b>Cilindros completos</b><span>Cancela el modo de medio motor.</span></li>
+            <li><b>Arranque en caliente</b><span>Corrección para motores que batallan al encender calientes.</span></li>
+            <li><b>Cascabeleo en frío</b><span>Ajuste contra el golpeteo al arrancar en frío.</span></li>
+            <li><b>Temperatura de motor</b><span>Nuevos puntos de temperatura para reducir el estrés térmico.</span></li>
+            <li><b>Presión de aceite</b><span>Corrige una configuración errónea de baja presión.</span></li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Archivo</h3>
+          <ul>
             <li><b>Checksum</b><span>Corrección de checksum del archivo modificado.</span></li>
             <li><b>IMMO OFF</b><span>Desactivación de inmovilizador.</span></li>
-            <li><b>Pops &amp; Bangs</b><span>Detonaciones de escape al soltar el acelerador.</span></li>
+            <li><b>Regreso a original</b><span>Devuelve el archivo a su configuración de fábrica.</span></li>
           </ul>
         </div>
         </div>
@@ -180,12 +218,13 @@
             <legend>Servicios</legend>
             <div class="b2b-checks">
             <label><input type="checkbox" name="bService" value="Unlock"><span>Unlock</span></label>
+            <label><input type="checkbox" name="bService" value="Rendimiento / Stage"><span>Rendimiento / Stage</span></label>
             <label><input type="checkbox" name="bService" value="Deletes diésel"><span>Deletes diésel</span></label>
-            <label><input type="checkbox" name="bService" value="Deletes gasolina"><span>Deletes gasolina</span></label>
-            <label><input type="checkbox" name="bService" value="Stage 1"><span>Stage 1</span></label>
+            <label><input type="checkbox" name="bService" value="Deletes gasolina / escape"><span>Deletes gasolina / escape</span></label>
+            <label><input type="checkbox" name="bService" value="Confort y correcciones"><span>Confort y correcciones</span></label>
             <label><input type="checkbox" name="bService" value="Checksum"><span>Checksum</span></label>
             <label><input type="checkbox" name="bService" value="IMMO OFF"><span>IMMO OFF</span></label>
-            <label><input type="checkbox" name="bService" value="Pops &amp; Bangs"><span>Pops &amp; Bangs</span></label>
+            <label><input type="checkbox" name="bService" value="Regreso a original"><span>Regreso a original</span></label>
             </div>
           </fieldset>
           <label for="bNotes">Notas</label>
