@@ -45,6 +45,6 @@ start "" cmd /c "timeout /t 1 >nul & start http://localhost:%PORT%/"
 
 :: Change to project directory and start server
 cd /d "%~dp0"
-python -m http.server %PORT%
+python serve.py %PORT%
 
 pause

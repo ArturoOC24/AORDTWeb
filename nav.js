@@ -6,9 +6,8 @@
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 100;
-      background: rgba(10,10,10,0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      background: #10151b;
+      border-bottom: 3px solid #d81f16;
       transition: background 0.3s;
     }
     .nav-inner {
@@ -24,15 +23,16 @@
     .nav-logo img { height: 44px; width: auto; }
     .nav-links { display: flex; gap: 28px; list-style: none; }
     .nav-links a {
-      color: var(--gray);
+      color: #c5cfd8;
       text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
+      font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
       transition: color 0.3s;
     }
-    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover { color: #fff; }
     .hamburger {
       display: none;
       flex-direction: column;
@@ -46,7 +46,7 @@
       display: block;
       width: 24px;
       height: 2px;
-      background: var(--white);
+      background: #fff;
       transition: transform 0.3s, opacity 0.3s;
     }
     /* ─── Right controls ─── */
@@ -59,9 +59,9 @@
     .nav-lang {
       background: none;
       border: 1px solid rgba(255,255,255,0.15);
-      color: var(--gray);
+      color: #c5cfd8;
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: 3px;
       font-size: 0.75rem;
       font-weight: 600;
       cursor: pointer;
@@ -73,15 +73,15 @@
       gap: 4px;
       white-space: nowrap;
     }
-    .nav-lang:hover { border-color: rgba(255,255,255,0.4); color: var(--white); }
+    .nav-lang:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
     /* ─── Herramientas Dropdown ─── */
     .nav-dropdown { position: relative; }
     .nav-dropdown-btn {
-      background: var(--red);
-      color: var(--white);
+      background: #d81f16;
+      color: #fff;
       border: none;
       padding: 7px 14px;
-      border-radius: 6px;
+      border-radius: 3px;
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
@@ -92,7 +92,7 @@
       transition: background 0.2s, transform 0.2s;
       white-space: nowrap;
     }
-    .nav-dropdown-btn:hover { background: #c22d38; transform: translateY(-1px); }
+    .nav-dropdown-btn:hover { background: #ad1810; transform: translateY(-1px); }
     .nav-dropdown-btn svg {
       width: 12px; height: 12px;
       stroke: currentColor;
@@ -105,9 +105,9 @@
       position: absolute;
       top: calc(100% + 10px);
       right: 0;
-      background: var(--dark-surface);
+      background: #1d2630;
       border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
+      border-radius: 3px;
       padding: 6px;
       min-width: 180px;
       box-shadow: 0 8px 24px rgba(0,0,0,0.5);
@@ -121,10 +121,10 @@
       gap: 10px;
       width: 100%;
       padding: 10px 14px;
-      border-radius: 7px;
+      border-radius: 2px;
       font-size: 0.82rem;
       font-weight: 500;
-      color: var(--gray);
+      color: #c5cfd8;
       text-decoration: none;
       background: none;
       border: none;
@@ -136,11 +136,11 @@
     .nav-dropdown-menu a:hover,
     .nav-dropdown-menu button:hover {
       background: rgba(255,255,255,0.06);
-      color: var(--white);
+      color: #fff;
     }
     .nav-dropdown-menu a.active {
-      color: var(--white);
-      background: rgba(230,57,70,0.12);
+      color: #fff;
+      background: rgba(216,31,22,0.25);
     }
     .nav-dropdown-menu svg {
       width: 15px; height: 15px;
@@ -153,8 +153,12 @@
       background: rgba(255,255,255,0.06);
       margin: 4px 0;
     }
+    @media (max-width: 420px) {
+      .nav-inner { padding: 0 14px; }
+      .nav-logo img { height: 36px; }
+    }
     /* ─── Responsive ─── */
-    @media (max-width: 768px) {
+    @media (max-width: 920px) {
       .nav-links { display: none; }
       .nav-links a { display: block; padding: 10px 0; }
       .nav-links.open {
@@ -163,7 +167,7 @@
         position: absolute;
         top: 64px;
         left: 0; right: 0;
-        background: rgba(10,10,10,0.97);
+        background: #10151b;
         backdrop-filter: blur(12px);
         padding: 24px;
         gap: 20px;

@@ -1,0 +1,313 @@
+/* AOR Dyno Tuning - herramientas con el estilo "hoja de dinamómetro".
+   Se carga después del <style> de cada página y lo sobrescribe. */
+
+:root {
+  color-scheme: light dark;
+  --band: #10151b;
+  --line: #10151b;
+  --shadow: #10151b;
+  --field-line: #8b98a4;
+  --power-text: #d81f16;
+  --ok-text: #14672f;
+  --bad-text: #a3150e;
+  --warn-text: #714600;
+  --info-text: #0f4a9e;
+  --paper: #eef1f2;
+  --sheet: #ffffff;
+  --ink: #10151b;
+  --muted: #53606d;
+  --rule: #cbd3d9;
+  --power: #d81f16;
+  --torque: #1650c4;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* variables que ya usaban las páginas */
+  --red: var(--power);
+  --red-hover: #ad1810;
+  --white: var(--ink);
+  --gray: var(--muted);
+  --gold: var(--torque);
+  --dark: var(--paper);
+  --dark-card: var(--sheet);
+  --dark-surface: var(--sheet);
+  --bg: var(--paper);
+  --bg2: var(--sheet);
+  --bg3: #e4e9ec;
+  --border: var(--rule);
+  --text: var(--ink);
+  --text2: var(--muted);
+  --accent: var(--torque);
+  --accent2: #0f3c96;
+  --row-hover: #f4f7f8;
+  --expand-bg: #f4f7f8;
+  --tab-active: var(--power);
+  --tab-inactive: var(--muted);
+  --search-bg: var(--sheet);
+}
+
+body { background: var(--paper); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--torque); outline-offset: 2px; }
+
+/* ─── Encabezado ─── */
+.page-header {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 44px 24px 24px;
+}
+.page-header-tag,
+.page-header .section-tag {
+  display: block;
+  padding: 0;
+  margin-bottom: 12px;
+  border: 0;
+  font: 600 0.95rem var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--power-text);
+}
+.page-header h1 {
+  font: 700 clamp(2.6rem, 5.5vw, 4.4rem)/0.95 var(--display);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+.page-header p { margin: 0; max-width: 52ch; font-size: 1.05rem; color: var(--muted); }
+.page-header p strong { color: var(--ink); }
+
+/* ─── Calculadora y VIN: título a la izquierda, herramienta a la derecha ─── */
+main:has(.calc-wrapper),
+main:has(.vin-wrapper) {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 67px 0 64px;
+}
+.calc-wrapper, .vin-wrapper { width: 100%; max-width: none; padding: 8px 24px 0; }
+
+@media (min-width: 1024px) {
+  main:has(.calc-wrapper),
+  main:has(.vin-wrapper) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 640px);
+    gap: 32px;
+    align-content: start;
+    align-items: start;
+    max-width: 1200px;
+    padding-top: 115px;
+  }
+  main:has(.calc-wrapper) { grid-template-columns: minmax(0, 1fr) minmax(0, 560px); }
+  main:has(.calc-wrapper) > .page-header,
+  main:has(.vin-wrapper) > .page-header {
+    position: sticky;
+    top: 99px;
+    width: auto;
+    margin-left: 0;
+    padding: 22px 0 0;
+    margin-inline: 24px 0;
+    border-top: 3px solid var(--line);
+  }
+  .calc-wrapper, .vin-wrapper { padding: 0 34px 12px 24px; }
+}
+
+/* ─── Tarjetas ─── */
+.calc-card, .vin-input-card, .vin-card, .lookup-card, .result-card, .compare-card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+}
+.calc-card, .vin-input-card { box-shadow: 8px 8px 0 var(--shadow); }
+.calc-card-logo { display: none; }
+
+/* ─── Campos ─── */
+.calc-card label, .calc-vol-header label { color: var(--ink); font-weight: 600; font-size: 0.9rem; }
+.calc-card input, .calc-card select, #vinInput, .lookup-grid select, .search-box {
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--field-line);
+  border-radius: 3px;
+}
+.calc-card input, .calc-card select { min-height: 44px; font-size: 1rem; }
+.calc-card input[type="range"] { min-height: 0; border: 0; border-radius: 2px; }
+.calc-card input:focus, .calc-card select:focus, #vinInput:focus, .lookup-grid select:focus {
+  border-color: var(--torque);
+  box-shadow: 0 0 0 2px var(--torque);
+}
+#vinInput { font-family: var(--mono); }
+#vinInput::placeholder { color: var(--muted); opacity: 0.8; font-family: 'Barlow', sans-serif; }
+
+/* ─── Botones ─── */
+.calc-btn, #decodeBtn, .lookup-btn {
+  min-height: 48px;
+  border-radius: 3px;
+  font: 700 1.15rem var(--display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--power);
+  color: #fff;
+}
+.calc-btn:hover, #decodeBtn:hover, .lookup-btn:hover { background: var(--red-hover); transform: none; }
+#decodeBtn:disabled { background: #8b98a4; }
+
+/* ─── Calculadora ─── */
+.calc-unit-toggle { background: var(--bg3); border-radius: 3px; }
+.calc-unit-btn { border-radius: 2px; color: var(--muted); }
+.calc-unit-btn.active { background: var(--ink); color: var(--paper); }
+.calc-tabs { border-bottom: 2px solid var(--rule); }
+.calc-tab { color: var(--muted); font: 700 1.05rem var(--display); letter-spacing: 0.03em; text-transform: uppercase; }
+.calc-tab:hover, .calc-tab.active { color: var(--ink); font-weight: 700; }
+.calc-tab.active::after { left: 0; width: 100%; bottom: -2px; border-radius: 0; }
+.calc-gauge-btn { background: var(--sheet); border-color: var(--rule); border-radius: 3px; color: var(--muted); }
+.calc-gauge-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.calc-gauge-wrap { background: var(--paper); border-color: var(--rule); border-radius: 3px; }
+.calc-gauge-computed { color: var(--torque); font-family: var(--mono); }
+.gauge-lvl-lbl, .gauge-slider-ticks span,
+.gauge-slider-ticks span:first-child, .gauge-slider-ticks span:last-child { color: var(--muted); }
+.gauge-slider { background: linear-gradient(to right, var(--power) var(--pct, 50%), var(--rule) var(--pct, 50%)); }
+.gauge-slider::-webkit-slider-thumb { border-color: var(--sheet); box-shadow: 0 0 0 2px var(--ink); }
+.gauge-slider::-moz-range-thumb { border-color: var(--sheet); box-shadow: 0 0 0 2px var(--ink); }
+.calc-preset-btn { background: var(--sheet); border-color: var(--rule); border-radius: 3px; color: var(--ink); }
+.calc-preset-btn:hover { border-color: var(--ink); color: var(--ink); }
+.calc-preset-btn.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.calc-result { border-top: 3px solid var(--line); font: 600 1.2rem var(--mono); color: var(--ink); }
+.calc-result:empty { border: 0; padding: 0; }
+.calc-note { color: var(--muted); font-size: 0.78rem; }
+
+/* ─── VIN ─── */
+.vin-char-count, .vin-example-link { color: var(--muted); font-size: 0.8rem; }
+.vin-example-link:hover { color: var(--ink); }
+.vin-error { background: var(--bad-bg, #fdecea); border-color: var(--power); border-radius: 3px; color: var(--bad-text); }
+.vin-spinner { border-color: var(--rule); border-top-color: var(--power); }
+.vin-vehicle-header { text-align: left; padding: 8px 0 12px; }
+.vin-vehicle-title { text-transform: uppercase; letter-spacing: 0; color: var(--ink); }
+.vin-vin-display { font-family: var(--mono); opacity: 1; }
+#vinResults > * + * { margin-top: 16px; }
+.vin-card-header { background: var(--band); color: #fff; font: 600 0.78rem var(--mono); letter-spacing: 0.5px; }
+.vin-summary-row { border-bottom-color: var(--rule); }
+.vin-sl, .vin-sv { font-size: 0.9rem; }
+.vin-sv { color: var(--ink); font-weight: 600; }
+.vin-toggle-btn { background: var(--sheet); border-color: var(--line); border-radius: 3px; color: var(--ink); font-weight: 600; }
+.vin-toggle-btn:hover { background: var(--ink); color: var(--paper); }
+#vinFullTable { background: var(--sheet); border-color: var(--rule); border-radius: 0; }
+.vin-table thead tr { background: var(--bg3); }
+.vin-table th { border-bottom-color: var(--rule); }
+.vin-table td { border-bottom-color: var(--rule); }
+.vin-table tr:hover td { background: var(--row-hover); }
+.vin-field-val { color: var(--ink); font-weight: 500; }
+.vin-induction-warning { background: var(--warn-bg, #fff4dc); border-color: #b26a00; border-radius: 3px; color: var(--warn-text); }
+.vin-induction-warning svg { stroke: #b26a00; }
+.vin-credit, .vin-credit a { color: var(--muted); }
+.vin-credit a:hover { color: var(--ink); }
+
+/* ─── PCM ─── */
+body:has(.tabs) > .page-header {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 111px 24px 28px;
+}
+body:has(.tabs) .page-header p { max-width: none; font: 400 0.85rem var(--mono); }
+.tabs {
+  top: 67px;
+  background: var(--band);
+  border: 0;
+  justify-content: flex-start;
+  padding-inline: max(8px, calc((100% - 1352px) / 2));
+}
+.tab { color: #c5cfd8; font: 700 1.1rem var(--display); letter-spacing: 0.04em; text-transform: uppercase; }
+.tab:hover { color: #fff; }
+.tab.active { color: #fff; font-weight: 700; border-bottom-color: var(--power); }
+.glossary-bar { background: var(--sheet); border-bottom-color: var(--rule); padding-inline: max(20px, calc((100% - 1352px) / 2)); }
+.content { width: 100%; padding-bottom: 56px; }
+.section-title { font: 700 1.7rem/1.1 var(--display); text-transform: uppercase; letter-spacing: 0; color: var(--ink); }
+.section-sub { font-size: 0.85rem; }
+.filter-bar { border-radius: 0; }
+.filter-chip { background: var(--sheet); border-color: var(--rule); border-radius: 3px; }
+.filter-chip:hover { border-color: var(--ink); color: var(--ink); }
+.filter-chip.active { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.table-wrap { background: var(--sheet); border-color: var(--line); border-radius: 0; }
+thead tr { background: var(--bg3); }
+.hw-num { font-family: var(--mono); }
+.svc-num, .os-tag { font-family: var(--mono); }
+.os-tag { background: var(--paper); border-radius: 3px; }
+.badge { border-radius: 3px; }
+.badge-intel { background: #e3edfc; color: #0f4a9e; border-color: #9cbcec; }
+.badge-amd, .badge-iac-no, .badge-fragile { background: #fdecea; color: #a3150e; border-color: #f0aaa5; }
+.badge-iac-yes, .badge-ok { background: #e4f5e9; color: #14672f; border-color: #9fd3ae; }
+.badge-warn, .badge-star { background: #fff1d1; color: #714600; border-color: #e5bd68; }
+.badge-flex { background: #f0e8fd; color: #5b2aa0; border-color: #c9b0ee; }
+.warn-banner { background: var(--warn-bg, #fff4dc); border-color: #e5bd68; border-left-color: #b26a00; border-radius: 0; color: var(--warn-text); }
+.warn-banner strong { color: var(--warn-text); }
+.compare-card.p01 .compare-card-header h3 { color: var(--bad-text); }
+.compare-card.p59 .compare-card-header h3 { color: var(--info-text); }
+.compare-card-note { background: var(--ok-bg, #e4f5e9); border-left-color: var(--ok-text); border-radius: 0; color: var(--ok-text); }
+.result-note { border-radius: 0; }
+mark { background: #ffe58a; }
+
+/* ─── Pie de página ─── */
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  background: var(--band);
+  border: 0;
+  color: #9aa8b6;
+  font-size: 0.9rem;
+  text-align: left;
+  padding: 56px max(24px, calc((100% - 1152px) / 2)) 40px;
+}
+footer img { width: 180px; height: auto; margin: 0; }
+.footer-tools { display: flex; flex-wrap: wrap; gap: 10px 28px; list-style: none; }
+.footer-tools a { color: #fff; text-decoration: none; font-weight: 600; }
+.footer-tools a:hover { text-decoration: underline; text-underline-offset: 4px; }
+footer p { width: 100%; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.13); }
+
+/* ─── Modo oscuro (sigue la preferencia del sistema) ─── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0b0f13;
+    --sheet: #141b23;
+    --band: #151d26;
+    --ink: #e8edf1;
+    --muted: #9eacba;
+    --rule: #2a3541;
+    --line: #46576a;
+    --shadow: #000000;
+    --field-line: #5a6a7b;
+    --torque: #7aa5ff;
+    --power-text: #ff5a50;
+    --ok-text: #6fdc93;
+    --bad-text: #ff8a82;
+    --warn-text: #f5c56b;
+    --info-text: #8ab4ff;
+    --ok-bg: #10291a;
+    --bad-bg: #33140f;
+    --warn-bg: #2e2209;
+    --bg3: #1e2833;
+    --row-hover: #1b2530;
+    --expand-bg: #1b2530;
+    --accent2: #a9c4ff;
+  }
+  .badge-intel { background: #10223f; color: var(--info-text); border-color: #28497d; }
+  .badge-amd, .badge-iac-no, .badge-fragile { background: var(--bad-bg); color: var(--bad-text); border-color: #6b2a24; }
+  .badge-iac-yes, .badge-ok { background: var(--ok-bg); color: var(--ok-text); border-color: #245c39; }
+  .badge-warn, .badge-star { background: var(--warn-bg); color: var(--warn-text); border-color: #6a4f17; }
+  .badge-flex { background: #241a3b; color: #c9a8ff; border-color: #4c3680; }
+  .warn-banner { border-color: #6a4f17; }
+  mark { background: #6a4f00; color: #fff; }
+}
+
+@media (max-width: 700px) {
+  .page-header { padding: 28px 18px 18px; }
+  .calc-wrapper, .vin-wrapper { padding: 8px 24px 0 18px; }
+  .calc-card, .vin-input-card { box-shadow: 6px 6px 0 var(--shadow); }
+  body:has(.tabs) > .page-header { padding: 96px 16px 22px; }
+  .tab { font-size: 1rem; }
+  .tab-hint { background: linear-gradient(to right, transparent, var(--band) 50%); color: #fff; }
+}
