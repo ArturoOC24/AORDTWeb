@@ -665,9 +665,9 @@
     <div class="warn-banner">
       <span class="icon">⚠️</span>
       <div>
-        <strong>Intel vs AMD flash:</strong> El OS 12579405 es para P59 con chip Intel (hw 12570558, 12575502, 12580786; la lista no está completa).
+        <strong>Intel vs AMD flash:</strong> El OS 12579405 es para P59 con chip Intel (hw 12570558, 12575502, 12580786, entre otros).
         En un chip AMD ese OS no puede guardar parámetros (como el VIN). No inutiliza la PCM y se puede regresar a un OS AMD.
-        Hay un reporte contrario: en un AMD (hw 12583660) sí se cambió el VIN.
+        En algunos casos el VIN sí se ha podido cambiar (por ejemplo, hw 12583660).
         Para que el VIN se guarde, apaga solo la ignición y deja conectada la corriente constante.
         Los P59 con chip Intel sí aceptan OS comunes como 12587603.
       </div>
@@ -799,11 +799,11 @@
     <div class="warn-banner">
       <span class="icon">⚠️</span>
       <div>
-        <strong>OS solo Intel (12579405):</strong> Es para P59 con chip Intel (hw 12570558, 12575502, 12580786; la lista no está completa).
+        <strong>OS solo Intel (12579405):</strong> Es para P59 con chip Intel (hw 12570558, 12575502, 12580786, entre otros).
         En un chip AMD ese OS no puede guardar parámetros (como el VIN). No inutiliza la PCM y se puede regresar a un OS AMD.
-        Hay un reporte contrario: en un AMD (hw 12583660) sí se cambió el VIN.
+        En algunos casos el VIN sí se ha podido cambiar (por ejemplo, hw 12583660).
         Para que el VIN se guarde, apaga solo la ignición y deja conectada la corriente constante.
-        Sobre el 12593058 hay reportes contradictorios de si es solo Intel.
+        El 12593058 puede no ser compatible con chip AMD: verifica antes de usarlo.
       </div>
     </div>
 
@@ -856,7 +856,7 @@
           <div><dt>IAC / DBC</dt><dd>✅ Sí</dd></div>
           <div><dt>Throttle</dt><dd>DBC + DBW</dd></div>
           <div><dt>OS recomendado</dt><dd>12587603</dd></div>
-          <div><dt>BDM pads</dt><dd>Sin confirmar en este HW</dd></div>
+          <div><dt>BDM pads</dt><dd>Sin dato</dd></div>
           <div><dt>Origen</dt><dd>Express Van 5.3/6.0 2005-2007</dd></div>
         </dl>
         <div class="compare-card-note">
@@ -912,10 +912,10 @@ const P59_HW = [
     intel_warn: true, star: false
   },
   {
-    hw: "12575502", service: "-", year: "2003", chip: "Intel", iac: null, throttle: "Sin confirmar",
+    hw: "12575502", service: "-", year: "2003", chip: "Intel", iac: null, throttle: "Sin dato",
     vehicles: ["Express LQ4 (2003)"],
     os_compat: ["12579405 ✱"],
-    notes: "Intel 28F800B. Service number e IAC sin confirmar.",
+    notes: "Chip Intel 28F800B.",
     intel_warn: true, star: false
   },
   {
@@ -981,9 +981,9 @@ const P01_HW = [
 
 const OS_P59 = [
   { os: "12587603", chip_req: "AMD + Intel", throttle: "DBC + DBW", flex: true, year: "2003–2006", best_for: "⭐ Universal donor - mejor soporte XDF, tuning, swaps", notes: "El 'Mother of All' OS. Disponible en todas las combinaciones DBC/DBW + 4L60E/4L80E + Flex. Actualizado por GM a 12606960 en 1/2 ton. Los módulos TAC de 2006/2007 no funcionan con este OS.", warn: false },
-  { os: "12579405", chip_req: "⚠️ INTEL ONLY", throttle: "DBC", flex: false, year: "2003", best_for: "HW: 12570558 / 12575502 / 12580786 únicamente", notes: "Intel-only. Solo funciona correctamente en P59 con chip Intel. HW IDs: 12570558, 12575502, 12580786 (lista no completa).", warn: true },
-  { os: "12593058", chip_req: "REPORTES CONTRADICTORIOS", throttle: "DBC", flex: false, year: "2003", best_for: "Vans ~2003, update de 12579405", notes: "El hilo del XDF lo marca solo Intel; una respuesta posterior dice que también soporta AMD.", warn: true },
-  { os: "12592433", chip_req: "AMD", throttle: "DBW", flex: true, year: "2004–2006", best_for: "Holden VZ Commodore / L59 Silverado Flex Fuel", notes: "Flex Fuel (30+ parámetros) + Lean Cruise (9 parámetros). Patch XDF disponible en Workshop. Australia principalmente.", warn: false },
+  { os: "12579405", chip_req: "⚠️ INTEL ONLY", throttle: "DBC", flex: false, year: "2003", best_for: "HW: 12570558 / 12575502 / 12580786, entre otros", notes: "Intel-only. Solo funciona correctamente en P59 con chip Intel. HW IDs: 12570558, 12575502, 12580786, entre otros.", warn: true },
+  { os: "12593058", chip_req: "VERIFICAR", throttle: "DBC", flex: false, year: "2003", best_for: "Vans ~2003, update de 12579405", notes: "Compatibilidad con chip AMD no garantizada. Verifica antes de usarlo.", warn: true },
+  { os: "12592433", chip_req: "AMD", throttle: "DBW", flex: true, year: "2004–2006", best_for: "Holden VZ Commodore / L59 Silverado Flex Fuel", notes: "Flex Fuel (30+ parámetros) + Lean Cruise (9 parámetros). Patch XDF disponible. Australia principalmente.", warn: false },
   { os: "12592618", chip_req: "AMD", throttle: "DBW", flex: false, year: "2004–2006", best_for: "Trucks P59 variante", notes: "HP Tuners UDP XDF disponible. Variante de 7603 para trucks específicos.", warn: false },
   { os: "12587604 / 12587811", chip_req: "AMD", throttle: "DBW", flex: false, year: "2006", best_for: "Silverado/Sierra 2006", notes: "Variantes menores de 7603 para 2006. XDF disponibles.", warn: false },
   { os: "12605114 / 12606807", chip_req: "AMD", throttle: "DBW", flex: false, year: "2006", best_for: "Trucks 2006", notes: "OS 2006 específicos. Soporte XDF disponible.", warn: false },
@@ -1016,33 +1016,33 @@ const VEHICLE_DB = [
   // SILVERADO / SIERRA
   { year: [1999,2000], model: "Silverado / Sierra", engine: "LM7", pcm: "P01", gen: 2, hw: "sin dato", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "P01 en trucks 1999-2000." },
   { year: [2001,2002,2003,2004], model: "Silverado / Sierra", engine: "LM7", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "0411 en Silverado/Sierra LM7 hasta 2004." },
-  { year: [2003], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel, según lectura de fábrica." },
-  { year: [2004], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: la lista de PCM Hammer da 12583660 (sin IAC) y 12583659 (con IAC). Confirma en la etiqueta." },
+  { year: [2003], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel." },
+  { year: [2004], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: puede ser 12583660 (sin IAC) o 12583659 (con IAC). Confirma en la etiqueta." },
   { year: [2005,2006], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12589162", service: "12589463", chip: "AMD", iac: false, os_rec: "12587603", notes: "2005-2006: sin IAC, solo DBW." },
-  { year: [2003], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel, según lectura de fábrica." },
-  { year: [2003], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC, según lectura de fábrica." },
-  { year: [2004], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: la lista de PCM Hammer da 12583660 (sin IAC) y 12583659 (con IAC). Confirma en la etiqueta." },
+  { year: [2003], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel." },
+  { year: [2003], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC." },
+  { year: [2004], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: puede ser 12583660 (sin IAC) o 12583659 (con IAC). Confirma en la etiqueta." },
   { year: [2005,2006], model: "Silverado / Sierra", engine: "LQ4", pcm: "P59", gen: null, hw: "12589162", service: "12589463", chip: "AMD", iac: false, os_rec: "12587603", notes: "2005-2006: sin IAC, solo DBW." },
-  { year: [2003], model: "Silverado / Sierra", engine: "LQ9", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC, según lectura de fábrica." },
-  { year: [2004], model: "Silverado / Sierra", engine: "LQ9", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: la lista de PCM Hammer da 12583660 (sin IAC) y 12583659 (con IAC). Confirma en la etiqueta." },
+  { year: [2003], model: "Silverado / Sierra", engine: "LQ9", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC." },
+  { year: [2004], model: "Silverado / Sierra", engine: "LQ9", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: puede ser 12583660 (sin IAC) o 12583659 (con IAC). Confirma en la etiqueta." },
   { year: [2005,2006], model: "Silverado / Sierra", engine: "LQ9", pcm: "P59", gen: null, hw: "12589162", service: "12589463", chip: "AMD", iac: false, os_rec: "12587603", notes: "2005-2006: sin IAC, solo DBW." },
-  { year: [2004], model: "Silverado / Sierra", engine: "L59", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12592433", notes: "2004: la lista de PCM Hammer da 12583660 (sin IAC) y 12583659 (con IAC). Confirma en la etiqueta." },
+  { year: [2004], model: "Silverado / Sierra", engine: "L59", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12592433", notes: "2004: puede ser 12583660 (sin IAC) o 12583659 (con IAC). Confirma en la etiqueta." },
   { year: [2005,2006], model: "Silverado / Sierra", engine: "L59", pcm: "P59", gen: null, hw: "12589162", service: "12602802", chip: "AMD", iac: false, os_rec: "12592433", notes: "L59 Flex Fuel. OS 12592433. 2005-2006: sin IAC, solo DBW." },
   // EXPRESS VAN
   { year: [2001,2002,2003,2004], model: "Express / Savana Van", engine: "L31", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "Express Van 5.7L L31 - P01 0411." },
-  { year: [2003], model: "Express / Savana Van", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel, según lectura de fábrica." },
-  { year: [2003], model: "Express / Savana Van", engine: "LQ4", pcm: "P59", gen: null, hw: "12575502", service: "-", chip: "Intel", iac: null, os_rec: "12587603", notes: "2003: lectura de fábrica con OS 12579405. Service number e IAC sin confirmar." },
+  { year: [2003], model: "Express / Savana Van", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel." },
+  { year: [2003], model: "Express / Savana Van", engine: "LQ4", pcm: "P59", gen: null, hw: "12575502", service: "-", chip: "Intel", iac: null, os_rec: "12587603", notes: "2003: chip Intel. Revisa el service number y el IAC en tu unidad." },
   { year: [2004], model: "Express / Savana Van", engine: "LM7", pcm: "P59", gen: null, hw: "12583659", service: "12586243", chip: "AMD", iac: true, os_rec: "12587603", notes: "2004: unidad AMD con IAC. Confirma en la etiqueta." },
   { year: [2005,2006,2007], model: "Express / Savana Van", engine: "LM7", pcm: "P59", gen: null, hw: "12589161", service: "12589462 / 12602801", chip: "AMD", iac: true, os_rec: "12587603", notes: "⭐ AMD con IAC: el hardware más deseable para swaps DBC." },
   // GTO
   { year: [2004], model: "GTO", engine: "LS1", pcm: "P59", gen: null, hw: "12583659", service: "12586243", chip: "AMD", iac: true, os_rec: "12587603", notes: "Pontiac GTO 2004 - P59 AMD con IAC. Apto para DBC swap." },
   // TAHOE / YUKON / SUBURBAN
   { year: [2001,2002,2003,2004], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "P01 0411 en SUVs GMT800 2001-04. En 2000 se usaba la versión 09354896." },
-  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: no hay lectura específica de LM7; en estos SUV hay unidades Intel (12570558 y 12580786). Confirma en la etiqueta." },
-  { year: [2004], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: la lista de PCM Hammer da 12583660 (sin IAC) y 12583659 (con IAC). Confirma en la etiqueta." },
+  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel; puede ser 12570558 o 12580786. Confirma en la etiqueta." },
+  { year: [2004], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: puede ser 12583660 (sin IAC) o 12583659 (con IAC). Confirma en la etiqueta." },
   { year: [2005,2006], model: "Tahoe / Yukon / Suburban", engine: "LM7", pcm: "P59", gen: null, hw: "12589162", service: "12589463", chip: "AMD", iac: false, os_rec: "12587603", notes: "2005-2006: sin IAC, solo DBW." },
-  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "LR4", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel, según lectura de fábrica." },
-  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "L59", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC, según lectura de fábrica." },
+  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "LR4", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: chip Intel." },
+  { year: [2003], model: "Tahoe / Yukon / Suburban", engine: "L59", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "2003: chip Intel, sin IAC." },
   // S10 / TRAILBLAZER
   { year: [2001,2002,2003,2004], model: "S10 / Blazer / Jimmy", engine: "4.3L V6", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12202088", notes: "S10/Blazer 4.3L V6 - swap popular con 0411. Fábrica usó variantes según año. TrailBlazer 4.2L I6 usa PCM diferente (no compatible)." },
   // HOLDEN
@@ -1135,7 +1135,7 @@ function renderP59() {
       ? `<span class="badge badge-intel">⚠️ Intel</span>`
       : `<span class="badge badge-amd">AMD</span>`;
     const iacBadge = r.iac === null
-      ? `<span class="badge badge-warn">Sin confirmar</span>`
+      ? `<span class="badge badge-warn">Sin dato</span>`
       : r.iac
       ? `<span class="badge badge-iac-yes">✅ Sí</span>`
       : `<span class="badge badge-iac-no">❌ No</span>`;
