@@ -661,7 +661,7 @@
   <!-- ═══════════════ TAB: P59 ═══════════════ -->
   <div id="tab-p59" class="tab-panel active">
     <div class="section-title">P59 - Physical Hardware Versions</div>
-    <div class="section-sub">1MB Flash · Green/Blue Connectors · Motorola 68k · GM 1999-2007</div>
+    <div class="section-sub">1MB Flash · Green/Blue Connectors · Motorola 68k · GM 2003-2007 · One of GM's first Flex Fuel PCMs</div>
 
     <div class="warn-banner">
       <span class="icon">⚠️</span>
@@ -672,6 +672,11 @@
         For the VIN to stick, switch off ignition only and keep constant power connected.
         Intel-chip P59 units do accept common OSes such as 12587603.
       </div>
+    </div>
+
+    <div class="section-sub">
+      <strong>Does your P59 have IAC?</strong> Remove the cover (4 Torx screws) and look for the driver pins coming through the board at the B67U1 marking. If they are there, it works with cable throttle. No need to take the board out.
+      4.8/5.3/6.0 Express vans used cable throttle until 2005, and the GTO in 2004.
     </div>
 
     <div class="filter-bar">
@@ -723,8 +728,10 @@
     <div class="warn-banner">
       <span class="icon">⚠️</span>
       <div>
-        <strong>1997-1998 LS1 cars do not use the P01.</strong> Corvette, Camaro and Firebird of those years have the 16238212 PCM.
-        When flashing any P01, keep voltage stable and do not interrupt the connection.
+        <strong>1999-2000 P01 units are fragile:</strong> they are easy to damage permanently while writing.
+        1997-1998 LS1 cars do not use the P01 (they have the 16238212 PCM), and that PCM is just as fragile.
+        The 0411 is much more robust and has an upgraded processor. To modify a 97-00 vehicle, swapping to a 0411 is recommended; a few harness pins need to be moved.
+        When flashing, keep voltage stable and do not interrupt the connection.
       </div>
     </div>
 
@@ -834,6 +841,21 @@
       </div>
     </div>
 
+    <div class="os-section">
+      <div class="section-title">VATS (anti-theft): values by file type</div>
+      <div class="section-sub">The anti-theft setting does not mean the same in every file</div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Value</th><th>512 KB</th><th>1 MB and 512 KB flex fuel</th></tr></thead>
+          <tbody>
+            <tr><td class="hw-num">0</td><td>Class 2</td><td>Class 2</td></tr>
+            <tr><td class="hw-num">1</td><td>PWM</td><td>No anti-theft</td></tr>
+            <tr><td class="hw-num">2</td><td>No anti-theft</td><td>Out of range</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
   </div>
 
   <!-- ═══════════════ TAB: BEST COMBINATION ═══════════════ -->
@@ -892,6 +914,7 @@
       <span class="icon">⚠️</span>
       <div>
         <strong>1997-1998:</strong> Corvette, Camaro and Firebird LS1 do not use the P01 (they have the 16238212 PCM).
+        Those PCMs and 1999-2000 P01 units are fragile to write. To modify a 97-00 vehicle, swapping to a 0411 is recommended; a few harness pins need to be moved.
         Do not write the Intel-only OS (12579405) to an AMD-chip P59.
       </div>
     </div>
@@ -916,7 +939,7 @@ const P59_HW = [
     hw: "12575502", service: "-", year: "2003", chip: "Intel", iac: null, throttle: "n/a",
     vehicles: ["Express LQ4 (2003)"],
     os_compat: ["12579405 ✱"],
-    notes: "Intel 28F800B chip.",
+    notes: "Intel 28F800B chip. To tell whether it has IAC, check the B67U1 marking.",
     intel_warn: true, star: false
   },
   {
@@ -959,10 +982,10 @@ const P59_HW = [
 const P01_HW = [
   {
     gen: 2, hw: "n/a", service: "09354896", years: "1999–2000", nickname: "1999–2000",
-    chip: "Intel 512KB", status: "standard",
+    chip: "Intel 512KB", status: "fragile",
     vehicles: ["Corvette C5 LS1 1999-00", "Camaro/Firebird LS1 1999-00", "Silverado/Sierra 1999-00 (V8)"],
     os_compat: ["12202088", "12208322", "12209203"],
-    notes: "1999-2000 P01, with IAC. Keep voltage stable when flashing.",
+    notes: "⚠️ Fragile: easy to damage permanently while writing. Has IAC. Swapping to a 0411 is recommended.",
     flash_warn: false
   },
   {
@@ -975,7 +998,7 @@ const P01_HW = [
       "Holden Commodore VX/VY (Australia)"
     ],
     os_compat: ["12202088", "12212156", "12216125", "12221588", "12225074"],
-    notes: "✅ The recommended version for tuning. OS 12212156 works with cable or electronic throttle, manual or automatic.",
+    notes: "✅ The recommended version for tuning: much more robust, with an upgraded processor. OS 12212156 works with cable or electronic throttle, manual or automatic.",
     flash_warn: false
   }
 ];
@@ -1004,18 +1027,18 @@ const OS_P01 = [
 // Vehicle lookup database
 const VEHICLE_DB = [
   // CORVETTE
-  { year: [1997,1998], model: "Corvette", engine: "LS1", pcm: "OTHER", gen: null, hw: "-", service: "16238212", chip: "-", iac: null, os_rec: "-", notes: "Does not use P01 or P59: it has the 16238212 PCM. Do not write a P01 or P59 OS to it." },
-  { year: [1999,2000], model: "Corvette", engine: "LS1", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "1999-2000 P01." },
+  { year: [1997,1998], model: "Corvette", engine: "LS1", pcm: "OTHER", gen: null, hw: "-", service: "16238212", chip: "-", iac: null, os_rec: "-", notes: "Does not use P01 or P59: it has the 16238212 PCM. Do not write a P01 or P59 OS to it. It is fragile to write: to modify a 97-00 vehicle, swapping to a 0411 is recommended; a few harness pins need to be moved." },
+  { year: [1999,2000], model: "Corvette", engine: "LS1", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "1999-2000 P01. Fragile to write; swapping to a 0411 is recommended." },
   { year: [2001,2002], model: "Corvette", engine: "LS1", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "0411. From 2003 onward the C5 moved to P59." },
   { year: [2001,2002], model: "Corvette", engine: "LS6", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "Z06 LS6 2001-02 - P01 0411. Starting in 2003 the Z06 uses P59." },
   { year: [2003], model: "Corvette", engine: "LS1", pcm: "P59", gen: null, hw: "12580786", service: "12582605", chip: "Intel", iac: false, os_rec: "12587603", notes: "C5 2003 - first P59 year. Intel chip, DBW-only. HW 12580786." },
   { year: [2004], model: "Corvette", engine: "LS1", pcm: "P59", gen: null, hw: "12583659", service: "12586243", chip: "AMD", iac: true, os_rec: "12587603", notes: "C5 2004 - last C5 year. AMD, IAC present. HW 12583659. ⚠️ C6 2005+ uses E40 PCM (CAN, not compatible with PcmHammer)." },
   // CAMARO / FIREBIRD
-  { year: [1998], model: "Camaro / Firebird", engine: "LS1", pcm: "OTHER", gen: null, hw: "-", service: "16238212", chip: "-", iac: null, os_rec: "-", notes: "Does not use P01 or P59: it has the 16238212 PCM. Do not write a P01 or P59 OS to it." },
-  { year: [1999,2000], model: "Camaro / Firebird", engine: "LS1", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "1999-2000 P01." },
+  { year: [1998], model: "Camaro / Firebird", engine: "LS1", pcm: "OTHER", gen: null, hw: "-", service: "16238212", chip: "-", iac: null, os_rec: "-", notes: "Does not use P01 or P59: it has the 16238212 PCM. Do not write a P01 or P59 OS to it. It is fragile to write: to modify a 97-00 vehicle, swapping to a 0411 is recommended; a few harness pins need to be moved." },
+  { year: [1999,2000], model: "Camaro / Firebird", engine: "LS1", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "1999-2000 P01. Fragile to write; swapping to a 0411 is recommended." },
   { year: [2001,2002], model: "Camaro / Firebird", engine: "LS1", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "0411 - last F-body year. Best P01 for tuning." },
   // SILVERADO / SIERRA
-  { year: [1999,2000], model: "Silverado / Sierra", engine: "LM7", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "P01 in 1999-2000 trucks." },
+  { year: [1999,2000], model: "Silverado / Sierra", engine: "LM7", pcm: "P01", gen: 2, hw: "n/a", service: "09354896", chip: "Intel", iac: true, os_rec: "12202088", notes: "P01 in 1999-2000 trucks. Fragile to write; swapping to a 0411 is recommended." },
   { year: [2001,2002,2003,2004], model: "Silverado / Sierra", engine: "LM7", pcm: "P01", gen: 3, hw: "09386530", service: "12200411", chip: "Intel", iac: true, os_rec: "12212156", notes: "0411 in Silverado/Sierra LM7 through 2004." },
   { year: [2003], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12570558", service: "12576106", chip: "Intel", iac: true, os_rec: "12587603", notes: "2003: Intel chip." },
   { year: [2004], model: "Silverado / Sierra", engine: "LM7", pcm: "P59", gen: null, hw: "12583660", service: "12586242", chip: "AMD", iac: false, os_rec: "12587603", notes: "2004: it may be 12583660 (no IAC) or 12583659 (with IAC). Check the label." },
@@ -1208,7 +1231,7 @@ function renderP01() {
   tbody.innerHTML = rows.map(r => {
     const statusBadge = r.status === "recommended"
       ? `<span class="badge badge-star">⭐ Recommended</span>`
-      : `<span class="badge badge-ok">512KB</span>`;
+      : `<span class="badge badge-fragile">⚠️ Fragile</span>`;
     const veh = r.vehicles.slice(0, 2).map(v => hl(v, q)).join("<br>");
     const genColor = r.gen === 3 ? "#4ade80" : "inherit";
     return `
